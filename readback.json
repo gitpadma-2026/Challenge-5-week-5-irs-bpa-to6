@@ -1,0 +1,25 @@
+{
+  "model": "course.learner_7rplb.case_selection_model",
+  "model_description": "This model gives each examination case a score, a relative risk indicator for training, not a finding about the taxpayer.",
+  "aliases": {
+    "champion": "1"
+  },
+  "versions": [
+    {
+      "version": "1",
+      "run_id": "fd0fe89af8b34d7da2a1215c20035faf",
+      "description": "Version 1 was trained in run fd0fe89af8b34d7da2a1215c20035faf on the course's training table with week 4's features, and reached a validation accuracy of 0.955."
+    },
+    {
+      "version": "2",
+      "run_id": "be72e50e6c0b4e60b301e8cd4b617b7d",
+      "description": "Version 2 is not in use .it missed 5 returns with an empty deduction line that version 1 selected.champion is back on version 1"
+    },
+    {
+      "version": "3",
+      "run_id": "260bf2b7dfb94775a82da34658ec6c00",
+      "description": "Rolled back: case-review message shows case ID 2024-48993 was scored without the other income field, producing an incorrect risk score."
+    }
+  ],
+  "read_at": "2026-12-11T15:18:16+00:00"
+}

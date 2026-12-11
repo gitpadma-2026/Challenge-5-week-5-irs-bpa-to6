@@ -4,12 +4,31 @@ What `get_score`'s call to the endpoint promises. Fill each part in your own wor
 
 ## Fields in
 
-<!-- Name all twelve fields, in order, and say which are required. Copy the names from given/signature.json: its "inputs" lists them in order, and "required": true marks a required one. -->
+All twelve fields are required, sent in this order as `dataframe_split` columns, each a number (double):
+
+1. `filing_status`
+2. `wages_amt`
+3. `taxable_interest_amt`
+4. `other_income_amt`
+5. `total_income`
+6. `agi_amt`
+7. `deduction_amt`
+8. `deduction_missing`
+9. `total_tax_amt`
+10. `withholding_amt`
+11. `tax_to_agi`
+12. `deduction_to_agi`
+
+Leaving out any one of them is a bad request. The call sends a bearer token in the `Authorization` header and waits at most `TIMEOUT_SECONDS` (30 seconds).
 
 ## Back on success
 
-<!-- The status code (a number, such as 200), and where the score is in the response. The last line of get_score in scoring.py shows where it reads the score. -->
+Status code 200. The score is the first value under `predictions` in the JSON response (`predictions[0]`), `yes` or `no`: a relative risk indicator, not a finding about the taxpayer.
 
 ## Back on failure
 
-<!-- What get_score returns when the call is refused, gets a bad request, or gets no answer in time. Name each case and its status code; the description of get_score in scoring.py lists them. -->
+`get_score` returns `no score now` in each case, and never a made-up score:
+
+- Refused: status code 401 or 403 (for example a wrong token).
+- Bad request: status code 400 (for example a required field left out).
+- No answer in time: no status code; the call times out after `TIMEOUT_SECONDS`.

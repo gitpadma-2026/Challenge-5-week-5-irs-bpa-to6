@@ -1,0 +1,7 @@
+{
+  "feature": "other_income_amt",
+  "training_average": 7584.05,
+  "batch_average": 14959.356,
+  "action": "retrain",
+  "reason": "other_income_amt nearly doubled (7584.05 to 14959.356, share 0.97), so the model now sees inputs far from its training data; retrain on returns from the later season, and next watch agi_amt and total_income, which moved about 12% with it."
+}
